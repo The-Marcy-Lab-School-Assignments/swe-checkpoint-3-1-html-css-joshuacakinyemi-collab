@@ -1,7 +1,3 @@
-/* -------------------------------- */
-/* ---------- CSS Reset ----------- */
-/* -------------------------------- */
-
 * {
   margin: 0;
   padding: 0;
@@ -16,10 +12,15 @@ img {
   width: 100%;
 }
 
-/* Add your styles below */
+:root {
+  --color-bg: #000000;
+  --color-text: #f5f5f5;
+  --color-border: #f5f5f5;
+  --font: arial, sans-serif;
+}
 
 body {
-  background-color: black;
+  background-color: var(--color-bg);
   text-align: center;
 
 
@@ -27,213 +28,129 @@ body {
 
 header {
   padding: 10px;
-  border-bottom: 1px solid #f5f5f5;
-
+  border-bottom: 1px solid var(--color-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+
 }
 
-section {
-  display: grid;
+#logo {
+
+  width: 100px;
+  padding: 10px;
+}
+
+nav>ul {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+
+}
+
+nav li a {
+  color: var(--color-text);
+  font-family: var(--font);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav li a:hover {
+  text-decoration: underline;
+}
+
+/* --- Hero --- */
+#top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
   padding: 40px;
-  gap: 40px;
-}
-
-div {
-  display: flex;
-  gap: 10px;
-
-  margin-inline-start: 100px;
-  margin-inline-end: 100px;
-}
-
-#sub {
-  display: flex;
-  gap: 5px;
-
 }
 
 #ada {
   max-width: 300px;
   border-radius: 50%;
-  gap: 40px;
-  max-width: 300px;
-  margin-inline: auto;
-
 }
 
-#logo {
-  margin: 5px;
-  width: 100px;
-  padding: 10px;
-  gap: 15px;
-}
-
-#cat {
-  padding: 40px;
-  gap: 40;
-}
-
-li {
-  font-family: arial, san-serif;
-  color: #f5f5f5;
-
-}
-
-p {
-  font-family: arial, san-serif;
-  color: #f5f5f5;
-  line-height: 1.5;
-
-  margin-inline-start: 100px;
-  margin-inline-end: 100px;
-}
-
-figcaption {
-  font-family: arial, san-serif;
-  color: #f5f5f5;
-}
-
-nav {
-  gap: 15px;
-  padding: 10px;
+.box {
   display: flex;
-}
-
-nav>a {
-  color: #f5f5f5;
-  font-family: arial, san-serif;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-nav>a:hover {
-  text-decoration: underline;
-}
-
-h1 {
-  font-weight: bold;
-  font-family: arial, san-serif;
+  flex-direction: column;
   gap: 10px;
-  color: #f5f5f5;
+}
 
+.name {
+  font-family: var(--font);
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+.subtext {
   display: flex;
-  margin-inline-start: 100px;
-  margin-inline-end: 100px;
+
+  gap: 10px;
 }
 
-#top {
-  padding: 20px;
-  gap: 10px;
-
+#sub {
+  display: flex;
+  gap: 5px;
 }
 
 .number {
   font-weight: bold;
-
 }
 
-@media (min-width: 576px) {
-  section {
-    grid-template-columns: repeat(1, 1fr);
-  }
+li,
+figcaption,
+p {
+  font-family: var(--font);
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
+/* --- Posts grid --- */
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 40px;
+  gap: 20px;
+}
+
+footer {
+  padding: 20px;
+}
+
+footer p {
+  text-align: center;
+}
+
+/* --- Responsive --- */
 @media (min-width: 768px) {
-  section {
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 20px;
-  }
-
-  .box {
-    position: relative;
-  }
-
-  .text {
-    position: absolute;
-
-    top: 75px;
-    margin-inline-start: auto;
-
-  }
-
-  .name {
-    position: absolute;
-
-    top: 5px;
-    margin-inline-start: auto;
-
-  }
-
-  .subtext {
-    position: absolute;
-
-    top: 50px;
-    margin-inline-start: auto;
-
-  }
-
-  p {
-    margin-inline-start: 10px;
-    margin-inline-end: 10px;
-    font-size: small;
-
-  }
-
-  div {
-    margin-inline-end: auto;
-
-  }
-
-}
-
-@media (min-width: 992px) {
-  section {
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-  }
-
-  .box {
-    position: relative;
-  }
-
-  .text {
-    position: absolute;
-
-    top: 75px;
-    margin-inline-start: auto;
-
-  }
-
-  .name {
-    position: absolute;
-
-    top: 5px;
-    margin-inline-start: auto;
-
-  }
-
-  .subtext {
-    position: absolute;
-
-    top: 50px;
-    margin-inline-start: auto;
-
-  }
-
-  p {
-    margin-inline-start: 10px;
-    margin-inline-end: 10px;
-
+  .box p {
     max-width: 500px;
   }
 
-  div {
-    margin-inline-end: auto;
+  #top {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  #top figure {
+    flex-shrink: 0;
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
 
   }
+
 
 }
